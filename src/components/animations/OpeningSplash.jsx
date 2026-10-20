@@ -14,15 +14,23 @@ export default function OpeningSplash({ onTriggerOpen, isOpening }) {
       onWheel={(e) => e.stopPropagation()}
       onTouchMove={(e) => e.stopPropagation()}
     >
-      {/* Soft Watermark Script "Forever" in background */}
-      <div className="opening-watermark-bg" aria-hidden="true">
-        Forever
+      {/* Background Ambient Multi-Size Watermarks Layer */}
+      <div className="opening-ambient-watermarks" aria-hidden="true">
+        <span className="opening-wm opening-wm-love">Love</span>
+        <span className="opening-wm opening-wm-always">Always</span>
+        <span className="opening-wm opening-wm-monogram">A &amp; D</span>
+        <span className="opening-wm opening-wm-soulmates">Soulmates</span>
+        <span className="opening-wm opening-wm-together">Together</span>
+        <span className="opening-wm opening-wm-devotion">Devotion</span>
+        <span className="opening-wm opening-wm-eternity">Eternity</span>
       </div>
-
-
 
       {/* Center Section: Core Invitation Lockup */}
       <div className="opening-main-lockup">
+        {/* Soft Watermark Script "Forever" in background */}
+        <div className="opening-watermark-bg" aria-hidden="true">
+          Forever
+        </div>
         {/* Calligraphic introductory lead */}
         <p className="opening-calligraphy-leadin">
           Together with our families

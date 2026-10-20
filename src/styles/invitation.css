@@ -51,18 +51,101 @@
   box-sizing: border-box;
 }
 
-/* Watermark background script */
-.opening-watermark-bg {
+/* --------------------------------------------------------------------------
+   Ambient Multi-Size Watermarks Layer
+   Different romantic words, scales, angles, and luxury opacities
+   -------------------------------------------------------------------------- */
+.opening-ambient-watermarks {
   position: absolute;
-  top: 42%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(-8deg);
-  font-family: var(--font-watermark, 'Great Vibes', cursive);
-  font-size: 96px;
-  color: rgba(120, 12, 22, 0.05);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 1;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.opening-wm {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
   white-space: nowrap;
+  line-height: 1;
+}
+
+/* Extra-large fluid script at top right (125px) */
+.opening-wm-love {
+  top: 4%;
+  right: -24px;
+  font-family: var(--font-watermark, 'Great Vibes', cursive);
+  font-size: 125px;
+  color: rgba(120, 12, 22, 0.045);
+  transform: rotate(14deg);
+}
+
+/* Medium delicate calligraphy at top left (56px) */
+.opening-wm-always {
+  top: 9%;
+  left: -8px;
+  font-family: var(--font-calligraphy, 'Pinyon Script', cursive);
+  font-size: 56px;
+  color: rgba(120, 12, 22, 0.048);
+  transform: rotate(-14deg);
+}
+
+/* Small royal gold monogram at upper right (26px) */
+.opening-wm-monogram {
+  top: 22%;
+  right: 18px;
+  font-family: var(--font-royal, 'Cinzel', Georgia, serif);
+  font-size: 26px;
+  letter-spacing: 0.35em;
+  font-weight: 600;
+  color: rgba(197, 160, 89, 0.14);
+  transform: rotate(-4deg);
+}
+
+/* Medium-large romantic script at mid left (76px) */
+.opening-wm-soulmates {
+  top: 44%;
+  left: -22px;
+  font-family: var(--font-watermark, 'Great Vibes', cursive);
+  font-size: 76px;
+  color: rgba(120, 12, 22, 0.042);
+  transform: rotate(-11deg);
+}
+
+/* Medium classic calligraphy at mid right (62px) */
+.opening-wm-together {
+  top: 54%;
+  right: -14px;
+  font-family: var(--font-calligraphy, 'Pinyon Script', cursive);
+  font-size: 62px;
+  color: rgba(120, 12, 22, 0.046);
+  transform: rotate(9deg);
+}
+
+/* Small-medium calligraphy at lower left (46px) */
+.opening-wm-devotion {
+  bottom: 22%;
+  left: 12px;
+  font-family: var(--font-calligraphy, 'Pinyon Script', cursive);
+  font-size: 46px;
+  color: rgba(120, 12, 22, 0.042);
+  transform: rotate(-7deg);
+}
+
+/* Large romantic script across lower center (88px) */
+.opening-wm-eternity {
+  bottom: 13%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-5deg);
+  font-family: var(--font-watermark, 'Great Vibes', cursive);
+  font-size: 88px;
+  color: rgba(120, 12, 22, 0.038);
 }
 
 /* Main Lockup: Names, Lead-in, Vows, Date */
@@ -75,6 +158,30 @@
   text-align: center;
   width: 100%;
   margin: auto 0;
+  transform: translateY(-30px);
+}
+
+/* Watermark background script */
+.opening-watermark-bg {
+  position: absolute;
+  top: 76px;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  font-family: var(--font-watermark, 'Great Vibes', cursive);
+  font-size: 96px;
+  color: rgba(120, 12, 22, 0.05);
+  pointer-events: none;
+  z-index: 0;
+  white-space: nowrap;
+}
+
+.opening-calligraphy-leadin,
+.opening-names-hero,
+.opening-ornamental-divider,
+.opening-vow-text,
+.opening-date-block {
+  position: relative;
+  z-index: 2;
 }
 
 .opening-calligraphy-leadin {
@@ -644,6 +751,14 @@
   transform: translateX(-50%) scale(0.96);
 }
 
+.venue-direction-icon-wrapper {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.venue-map-btn:hover .venue-direction-icon-wrapper {
+  transform: translate(1.5px, -1.5px);
+}
+
 /* --------------------------------------------------------------------------
    STAGE 2: SECTION 5 — COUNTDOWN & ARCH PHOTO
    -------------------------------------------------------------------------- */
@@ -666,7 +781,7 @@
   justify-content: center;
 }
 
-/* Arched Gallery Frame — clean arched silhouette without white square background */
+/* Arched Gallery Frame — 3D Sculpted Luxury Elevation */
 .arch-photo-frame {
   position: relative;
   width: 275px;
@@ -674,9 +789,28 @@
   margin-top: 6px;
   margin-bottom: 30px;
   border-radius: 137px 137px 14px 14px;
-  box-shadow: 0 14px 34px rgba(40, 20, 20, 0.16);
-  background: transparent;
-  overflow: hidden;
+  background: #FAF7F5;
+  /* Deep multi-layered 3D shadow system: ambient contact + directional volume + diffused floor bounce */
+  box-shadow:
+    0 2px 4px rgba(45, 12, 18, 0.08),
+    0 8px 16px -2px rgba(60, 14, 22, 0.16),
+    0 18px 32px -4px rgba(40, 8, 14, 0.24),
+    0 30px 54px -8px rgba(30, 6, 10, 0.3),
+    0 44px 72px -12px rgba(120, 12, 22, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.6);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+}
+
+.arch-photo-frame:hover {
+  transform: translateY(-4px) scale(1.008);
+  box-shadow:
+    0 4px 8px rgba(45, 12, 18, 0.1),
+    0 14px 24px -2px rgba(60, 14, 22, 0.22),
+    0 26px 42px -4px rgba(40, 8, 14, 0.3),
+    0 40px 68px -8px rgba(30, 6, 10, 0.38),
+    0 54px 86px -12px rgba(120, 12, 22, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.8);
 }
 
 .arch-photo-inner {
@@ -685,6 +819,8 @@
   height: 100%;
   overflow: hidden;
   border-radius: 137px 137px 14px 14px;
+  /* Subtle glass bevel rim highlight along the arched perimeter and bottom edge grounding */
+  box-shadow: inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 6px rgba(0, 0, 0, 0.25);
 }
 
 .arch-photo-img {

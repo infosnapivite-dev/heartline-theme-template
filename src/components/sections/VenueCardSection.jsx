@@ -1,10 +1,22 @@
-import React from 'react';
-import { MapPin } from 'lucide-react';
+import React, { useState } from 'react';
+import { MapPin, Navigation } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function VenueCardSection() {
+  const [isNavigating, setIsNavigating] = useState(false);
+
   const handleOpenMap = () => {
+    if (isNavigating) return;
+    setIsNavigating(true);
+
     const query = encodeURIComponent('The Leela Palace Udaipur Lake Pichola Rajasthan India');
-    window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank');
+    setTimeout(() => {
+      window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank');
+    }, 280);
+
+    setTimeout(() => {
+      setIsNavigating(false);
+    }, 900);
   };
 
   return (
@@ -37,11 +49,53 @@ export default function VenueCardSection() {
           type="button"
           onClick={handleOpenMap}
           className="venue-map-btn"
+          aria-label="Get directions to The Leela Palace on Google Maps"
         >
-          <span>View on Google Maps</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-          </svg>
+          <span>Direction</span>
+          <span className="venue-direction-icon-wrapper" style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+            {isNavigating && (
+              <motion.span
+                initial={{ scale: 0.6, opacity: 0.9 }}
+                animate={{ scale: 2.4, opacity: 0 }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
+                style={{
+                  position: 'absolute',
+                  width: '18px',
+                  height: '18px',
+                  borderRadius: '50%',
+                  backgroundColor: 'rgba(120, 12, 22, 0.4)',
+                  pointerEvents: 'none',
+                }}
+              />
+            )}
+            <motion.span
+              animate={isNavigating ? 'clicked' : 'idle'}
+              variants={{
+                idle: { scale: 1, rotate: 0, x: 0, y: 0 },
+                clicked: {
+                  scale: [1, 0.7, 1.45, 1.1, 1],
+                  rotate: [0, -25, 45, 12, 0],
+                  x: [0, -3, 6, 2, 0],
+                  y: [0, 3, -6, -2, 0],
+                  transition: {
+                    duration: 0.65,
+                    ease: [0.34, 1.56, 0.64, 1],
+                  },
+                },
+              }}
+              style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+            >
+              <Navigation
+                size={13}
+                style={{
+                  color: '#780C16',
+                  fill: 'rgba(120, 12, 22, 0.16)',
+                  transform: 'rotate(0deg)',
+                  transition: 'color 0.2s ease',
+                }}
+              />
+            </motion.span>
+          </span>
         </button>
       </div>
     </section>
