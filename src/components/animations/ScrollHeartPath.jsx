@@ -163,9 +163,18 @@ export default function ScrollHeartPath({ scrollerSelector = '#mockup-scroll-con
     // 4. Crosses in the clean gap between Event 1 and Event 2 to Left Rail flanking Event 2 (Baraat & Varmala)
     // 5. Crosses in the clean gap between Event 2 and Event 3 to Right Rail flanking Event 3 (Saat Phere & Dinner)
     // 6. Sweeps gracefully across to Straight Left Rail alongside the Couple Photo Arch Gallery
-    // 7. Turns 90 degrees into a clean Horizontal Bridge in the gap below Countdown
-    // 8. Straight Right Rail down through the finale and Thank You section all the way to the bottom right
+    // 7. Curves smoothly into a clean Horizontal Bridge in the gap below Countdown
+    // 8. Curves smoothly onto the Straight Right Rail down through the finale and Thank You section
     const cp1y = stemY + (l1.centerY - stemY) * 0.45;
+    const cornerR = Math.max(
+      12,
+      Math.min(
+        24,
+        Math.round((rightSquareX - straightX) * 0.12),
+        Math.round(Math.abs(yHorizontal - straightTop) * 0.4),
+        Math.round(Math.abs(endY - yHorizontal) * 0.4)
+      )
+    );
 
     const d = `
       M ${startX} ${startY}
@@ -174,8 +183,10 @@ export default function ScrollHeartPath({ scrollerSelector = '#mockup-scroll-con
       C ${rightRailX} ${gap12Y - 15}, ${leftRailX} ${gap12Y + 15}, ${leftRailX} ${l2.centerY}
       C ${leftRailX} ${gap23Y - 15}, ${rightRailX} ${gap23Y + 15}, ${rightRailX} ${l3.centerY}
       C ${rightRailX} ${l3.bottom + 35}, ${straightX} ${straightTop - 50}, ${straightX} ${straightTop}
-      L ${straightX} ${yHorizontal}
-      L ${rightSquareX} ${yHorizontal}
+      L ${straightX} ${yHorizontal - cornerR}
+      Q ${straightX} ${yHorizontal}, ${straightX + cornerR} ${yHorizontal}
+      L ${rightSquareX - cornerR} ${yHorizontal}
+      Q ${rightSquareX} ${yHorizontal}, ${rightSquareX} ${yHorizontal + cornerR}
       L ${rightSquareX} ${endY}
     `.trim().replace(/\s+/g, ' ');
 

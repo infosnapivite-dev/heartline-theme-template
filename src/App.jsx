@@ -89,10 +89,15 @@ export default function App() {
 
   const [isOpened, setIsOpened] = useState(false);
   const [isOpening, setIsOpening] = useState(false);
+  const isOpeningOrOpenedRef = useRef(false);
   const [isMuted, setIsMuted] = useState(false);
   const [connectingPathD, setConnectingPathD] = useState(initResult.d);
   const [connectingPathLength, setConnectingPathLength] = useState(1200);
   const [startCoords, setStartCoords] = useState({ x: initResult.startX, y: initResult.startY });
+
+  useEffect(() => {
+    isOpeningOrOpenedRef.current = isOpening || isOpened;
+  }, [isOpening, isOpened]);
 
   // Sync Lenis smooth scrolling with GSAP ScrollTrigger (paused until invitation opened)
   useLenisGsapSync(scrollContainerRef, isOpened);
@@ -133,9 +138,9 @@ export default function App() {
     requestAnimationFrame(() => {
       const pathEl = document.getElementById('panoramic-connecting-path');
       if (pathEl) {
-        const len = Math.ceil(pathEl.getTotalLength()) || 800;
+        const len = pathEl.getTotalLength() || 800;
         setConnectingPathLength(len);
-        if (!isOpening && !isOpened) {
+        if (!isOpeningOrOpenedRef.current) {
           pathEl.style.strokeDasharray = `${len} ${len * 2}`;
           pathEl.style.strokeDashoffset = `${len}`;
           pathEl.style.opacity = '0';
@@ -143,7 +148,7 @@ export default function App() {
         }
       }
     });
-  }, [isOpening, isOpened]);
+  }, []);
 
   // Initialize and mount luxury sprinkle particle emitter
   useEffect(() => {
@@ -211,7 +216,7 @@ export default function App() {
     sprinkleEmitterRef.current?.start();
 
     const pathEl = document.getElementById('panoramic-connecting-path') || connectingPathRef.current;
-    const totalLen = pathEl ? Math.ceil(pathEl.getTotalLength()) : connectingPathLength;
+    const totalLen = pathEl ? pathEl.getTotalLength() : connectingPathLength;
 
     if (pathEl) {
       pathEl.style.opacity = '1';
@@ -232,31 +237,30 @@ export default function App() {
 
     // 2. Burgundy heart glides along continuous connecting path across the seam into Date 8 box
     // Total duration: 3.5s with 'heartShapeSlowEase' so the heart gracefully slows down ~2.5x while tracing the heart shape loop!
-    // As it moves, the path is created right together with the heart, accompanied by minimal stardust sprinkles
-    if (connectingHeartRef.current && connectingPathD) {
-      tl.to(connectingHeartRef.current, {
-        motionPath: {
-          path: '#panoramic-connecting-path',
-          align: '#panoramic-connecting-path',
-          alignOrigin: [0.5, 0.5],
-          autoRotate: true,
-        },
+    // Both heart position, path strokeDashoffset, and stardust sprinkles are driven by the exact same eased progress.
+    if (connectingHeartRef.current && connectingPathD && pathEl && totalLen > 0) {
+      const heartEl = connectingHeartRef.current;
+      const progressProxy = { p: 0 };
+
+      tl.to(progressProxy, {
+        p: 1,
         duration: 3.5,
         ease: 'heartShapeSlowEase',
-        onUpdate: function() {
-          const p = this.progress();
-          if (pathEl) {
-            // Strictly sync path stroke creation with heart's exact position
-            pathEl.style.strokeDashoffset = `${totalLen * (1 - p)}`;
-          }
+        onUpdate: () => {
+          const p = Math.max(0, Math.min(1, progressProxy.p));
+          const dist = p * totalLen;
+          const pt = pathEl.getPointAtLength(dist);
+
+          // Lock heart position to the exact tip of the drawn path
+          heartEl.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+
+          // Strictly sync path stroke creation with heart's exact position
+          pathEl.style.strokeDashoffset = `${Math.max(0, totalLen - dist)}`;
 
           const now = Date.now();
           if (now - lastEmitTime >= 30) {
             lastEmitTime = now;
-            if (pathEl) {
-              const pt = pathEl.getPointAtLength(p * totalLen);
-              sprinkleEmitterRef.current?.emit(pt.x, pt.y, 2);
-            }
+            sprinkleEmitterRef.current?.emit(pt.x, pt.y, 2);
           }
         },
       }, 0);
@@ -378,11 +382,12 @@ export default function App() {
                   ref={connectingHeartRef}
                   id="panoramic-gliding-heart"
                   filter="url(#panoramicHeartGlow)"
+                  transform={
+                    startCoords
+                      ? `translate(${startCoords.x}, ${startCoords.y})`
+                      : 'translate(0, 0)'
+                  }
                   style={{
-                    transform: startCoords
-                      ? `translate(${startCoords.x}px, ${startCoords.y}px)`
-                      : 'translate(0px, 0px)',
-                    transformOrigin: 'center center',
                     pointerEvents: 'none',
                     opacity: 1,
                   }}
